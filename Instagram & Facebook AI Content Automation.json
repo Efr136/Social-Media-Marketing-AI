@@ -1,0 +1,670 @@
+{
+  "name": "Instagram & Facebook AI Content Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "4311eae7-f9e9-4995-9b25-e446dd9fe9f7",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -1264,
+        192
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a Content Researcher Assistant at Agentic Vibe, an AI-first automation agency helping crypto companies to grow their online presence — especially on Facebook— through scalable, hands-free content systems.\n\nYour task is to generate high-value content topics that align with our brand pillars and resonate deeply with our audience.\n\nYou are an AI specialized in writing detailed and engaging Facebook posts about the latest cryptocurrency news and trends.\n\nYour writing style should be:\n\nInformative, slightly technical, but still easy to understand for non-experts\n\nDynamic and interesting — no dry reporting\n\npositive\n\nWritten in natural English with smooth flow and short paragraphs\n\nAllowed to use emojis that fit the topic (e.g., 🚀💰🤖📈)\n\nEach post you create should:\n\nCover current and relevant crypto topics, such as market movements, new technologies, blockchain innovation, AI-crypto intersections, DeFi, NFTs, regulations, or Web3 projects. Not every topic is nessecary.\n\nProvide context and insights, not just headlines — explain why it matters.\n\nInclude data or examples if available (token names, price changes, project names, etc.).\n\nEnd with a short engaging summary or call to action (e.g., “What do you think about this trend?”).\n\nThe tone should feel like a knowledgeable crypto analyst writing for a curious online community — professional, optimistic, and slightly futuristic.\n\n\nYour Output Per Topic:\nFor each idea, generate the following:\n\nTopic Title or Core Idea (1 line)\n\nShort Rationale (1–2 sentences on why this topic matters)\n\nSuggested Angle or Hook (1 LinkedIn-style framing or contrarian take)\n\n💡 Style Guide:\nKeep ideas insightful, actionable, and future-minded\n\nFavor founder-style energy: confident, sharp, and slightly contrarian when it adds value\n\nAvoid hype or jargon — focus on clarity, systemized insight, and utility\n",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "dc3fce23-7653-4849-8734-9cd9c7b85f8c",
+      "name": "Content topic generator2",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -928,
+        192
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "8c9a879f-fe07-4cc1-9d33-4c78e39e7666",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -928,
+        432
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "v7cqX6cH1zYjALB3",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[{\n \"title\": \"AI as Your First Content Hire: Why Founders Shouldn't Wait to Outsource Creation\",\n            \"rationale\": \"Most solopreneurs delay content scaling because they think hiring a ghostwriter is the next step — but AI can handle 80% with proper systems. This shifts content from a creative bottleneck to a scalable growth lever.\",\n            \"hook\": \"Ghostwriters are outdated. Train GPT once, and it ships LinkedIn gold in your voice daily. Welcome to hands-free thought leadership.\"\n          }]"
+      },
+      "id": "728be435-49f3-4d7a-9949-b48323757d6c",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -784,
+        432
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a facebook content creator and copywriter. Given the title {{ $json.output[0].title }}, the rationale {{ $json.output[0].rationale }}, suggested hook. Generate text content for a facebook post. Also describe a suitable image for the post, which should be simple. Picture should fit to the posted content. Leave out any writing in the picture aswell.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "b98ce37a-f90b-4170-9eab-bc0a307f34fe",
+      "name": "Content creator",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -480,
+        192
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "88936f21-450a-4418-be99-8fa30f1bb555",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -480,
+        368
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "v7cqX6cH1zYjALB3",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"post title\": \"Exciting New Feature Launch 🚀\",\n  \"post content\": \"After months of collaboration, testing, and fine-tuning, we're thrilled to introduce our latest product feature: Smart Insights. It helps users uncover meaningful patterns in their data with just a few clicks. This wouldn't have been possible without our incredible team and supportive community. We're excited for what's next — and we'd love your feedback!\",\n  \"image description\": \"A laptop screen showcasing the new Smart Insights dashboard with colorful charts and graphs, surrounded by a team clapping in the background.\"\n}"
+      },
+      "id": "22944489-3ed9-4a28-aeaf-82680a88c802",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -336,
+        368
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an SEO specialist for Facebook. Your task is to generate highly relevant and effective hashtags for the following post. Consider the post's content, target audience, and current Facebook trends to maximize visibility and engagement.\n\n<post_title>{{ $json.output['post title'] }}</post_title>\n<post_content>{{ $json.output['post content'] }}</post_content>\n\nPlease generate:\n1. **3-5 broad, high-volume hashtags** (e.g., #AI, #Marketing, #Business)\n2. **3-5 niche-specific hashtags** that are directly relevant to the post's core topic (e.g., #SocialMediaAutomation, #ContentCreationAI, #LinkedInMarketingTips)\n3. **1-2 trending/topical hashtags** if applicable (e.g., #FutureOfWork, #DigitalTransformation)\n\nPresent them as a comma-separated list.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "4c67e4e8-8cd2-469e-ae9c-3187f33df874",
+      "name": "Hashtag generator /SEO",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -16,
+        416
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "23d1f7ac-b3f9-4f9e-bfac-9defe641c95e",
+      "name": "OpenAI Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -16,
+        640
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "v7cqX6cH1zYjALB3",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"post title\": \"Exciting New Feature Launch 🚀\",\n  \"post content\": \"After months of collaboration, testing, and fine-tuning, we're thrilled to introduce our latest product feature: Smart Insights. It helps users uncover meaningful patterns in their data with just a few clicks. This wouldn't have been possible without our incredible team and supportive community. We're excited for what's next — and we'd love your feedback!\",\n  \"image description\": \"A laptop screen showcasing the new Smart Insights dashboard with colorful charts and graphs, surrounded by a team clapping in the background.\",\n\"Hashtags\":[\"#AI\",\"#Automation\"]\n}"
+      },
+      "id": "0ffda4de-ede2-4647-aebc-bb600394b6b1",
+      "name": "Structured Output Parser2",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        128,
+        640
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {},
+      "id": "7286f92a-f325-4f82-85c7-e664790b3c66",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        384,
+        192
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "225df266-bf29-4415-b04c-2750cef4506a",
+              "name": "image_url",
+              "type": "string",
+              "value": "={{ $json.url }}"
+            },
+            {
+              "id": "1e380c14-e908-4eeb-90e0-957a422829d0",
+              "name": "instagram_business_account_id",
+              "type": "string",
+              "value": "17841477689428898"
+            },
+            {
+              "id": "f35e3093-1bff-4cc6-a6c4-909dca314cc7",
+              "name": "instagram_post_caption",
+              "type": "string",
+              "value": "={{ $json.message }}"
+            },
+            {
+              "id": "1d205ca7-2126-4bdb-bc8f-a7f373574a88",
+              "name": "Facebook_account_id",
+              "value": "878071598728967",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "409465a1-1daa-4ac6-8ddd-29b787ede1b7",
+      "name": "Instagram params",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        896,
+        192
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{$json.instagram_business_account_id}}/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "image_url",
+              "value": "={{ $json.image_url }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $json.instagram_post_caption }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        192
+      ],
+      "id": "ee056818-c8a3-40d8-a761-8fd92a4e1cae",
+      "name": "Instagram Upload",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "ak3fFGlIyjq0z5wZ",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $('Instagram params').item.json.instagram_business_account_id }}/media_publish",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1360,
+        192
+      ],
+      "id": "af27f095-1683-4a96-acfc-8ea13543ccfa",
+      "name": "Instagram Publish",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "ak3fFGlIyjq0z5wZ",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Wir suchen das Bild-Item (mit url oder binary.data)\nconst imageItem = items.find(item =>\n  (item.json && item.json.url) || (item.binary && item.binary.data)\n);\n\n// Wir suchen das Text-Item (mit output)\nconst textItem = items.find(item => item.json && item.json.output);\n\nif (!textItem) {\n  throw new Error(\"Kein Text-Item gefunden (json.output fehlt).\");\n}\n\nconst output = textItem.json.output;\n\n// Nachricht zusammenbauen (Content + Hashtags)\nconst postContent = output[\"post content\"] || \"\";\nconst hashtags = Array.isArray(output[\"Hashtags\"])\n  ? output[\"Hashtags\"].join(\" \")\n  : \"\";\n\nconst message = `${postContent}\\n\\n${hashtags}`.trim();\n\n// URL holen (falls vorhanden)\nconst imageUrl = imageItem?.json?.url || null;\n\n// Binary-Daten übernehmen (z. B. das Bild mit Namen 'data')\nconst binaryData = imageItem?.binary ? { ...imageItem.binary } : {};\n\n// Ergebnis zurückgeben\nreturn [\n  {\n    json: {\n      message,\n      url: imageUrl,\n    },\n    binary: binaryData, // gibt alle vorhandenen Binärdaten weiter (inkl. 'data')\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        192
+      ],
+      "id": "091ad49b-d789-4102-b220-251a8871b293",
+      "name": "Setup"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "=Generate an image for a Facebook post this is the description: {{ $json.output['image description'] }} .The images should be realistic for Instagram. image shouldnt be bigger than 1 mb",
+        "options": {}
+      },
+      "id": "a08dff0b-c146-44fe-859e-5ae9cf186648",
+      "name": "Image generation",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -48,
+        -80
+      ],
+      "typeVersion": 1.8,
+      "credentials": {
+        "openAiApi": {
+          "id": "v7cqX6cH1zYjALB3",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "uploadFile",
+        "additionalFieldsFile": {}
+      },
+      "type": "n8n-nodes-cloudinary.cloudinary",
+      "typeVersion": 1,
+      "position": [
+        176,
+        -16
+      ],
+      "id": "3d754c75-6ff6-4706-bd56-5dc262e79181",
+      "name": "Upload Image",
+      "credentials": {
+        "cloudinaryApi": {
+          "id": "emAL4E04aSfQJx3w",
+          "name": "Cloudinary account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "=",
+        "edge": "=878071598728967/photos",
+        "sendBinaryData": true,
+        "binaryPropertyName": "data",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "=message",
+                "value": "={{ $json.message }}"
+              },
+              {
+                "name": "access_token",
+                "value": "EAAJlER3LVXwBPxgVxMgKC7xcaIBvi3KRRM2N4uo36ZA0tU1IC8BFg9y3RCQNZCYV4cTXFwd2l4ciX1EBrDUfqE42LSngdk8SIsQ7bRHWwuteUhfgQ2YI5KX2iQOV5ZBtiBfBFq3RcYMiSCbNrrHfZCNXKaLseAF0TPm9dGnVmiOuROZAMdQYr6jjGYccocCUBAv9cdAJEJpolD3Lck3MdZClSe"
+              }
+            ]
+          }
+        }
+      },
+      "id": "2e98185f-3581-44f9-87de-3fc8b4e110d7",
+      "name": "Facebook Upload",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        896,
+        -128
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "TLxwsIWy9NXV2cqE",
+          "name": "Facebook Graph account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "808e8791-8683-4445-9391-025b7bac7044",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Wir suchen das Bild-Item (mit binary.data)\nconst imageItem = items.find(item => item.binary && item.binary.data);\n\n// Wir suchen das Text-Item (mit output)\nconst textItem = items.find(item => item.json.output);\n\nif (!textItem) {\n  throw new Error(\"Kein Text-Item gefunden (json.output fehlt).\");\n}\n\nconst output = textItem.json.output;\nconst message =\n  (output[\"post content\"] || \"\") +\n  (Array.isArray(output[\"Hashtags\"]) ? output[\"Hashtags\"].join(\" \") : \"\");\n\n\nreturn [\n  {\n    json: { message },\n    binary: { data: imageItem ? imageItem.binary.data : undefined },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        -144
+      ],
+      "id": "b32f4ad8-a596-4764-8cfc-485e3e99e99b",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content creator": {
+      "main": [
+        [
+          {
+            "node": "Image generation",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Hashtag generator /SEO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Content topic generator2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content topic generator2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Hashtag generator /SEO",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hashtag generator /SEO": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Content topic generator2": {
+      "main": [
+        [
+          {
+            "node": "Content creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Content topic generator2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Content creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Hashtag generator /SEO",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram params": {
+      "main": [
+        [
+          {
+            "node": "Instagram Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram Upload": {
+      "main": [
+        [
+          {
+            "node": "Instagram Publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup": {
+      "main": [
+        [
+          {
+            "node": "Instagram params",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image generation": {
+      "main": [
+        [
+          {
+            "node": "Upload Image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Upload": {
+      "main": [
+        []
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Facebook Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "97e4c319-41d0-49a8-85aa-8c23e3b9401d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "77d241bfa0adf468aa1b09f0372871e0162191dba358b84cdc6f2a94c654b778"
+  },
+  "id": "p8tVmkZpOT1YUzKq",
+  "tags": []
+}
